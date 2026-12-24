@@ -1,0 +1,48 @@
+.tc-workspace {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.8fr) minmax(360px, 1.6fr) minmax(280px, 1.2fr);
+  gap: 0.75rem;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.tc-sidebar, .tc-main, .tc-catalogue {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.65rem;
+  border: 1px solid var(--color-border-light-2);
+  border-radius: 6px;
+}
+.tc-toolbar { display: grid; gap: 0.4rem; }
+.tc-container-list, .tc-catalogue-results { display: grid; gap: 0.35rem; margin-top: 0.65rem; }
+.tc-container-row, .tc-catalogue-row, .tc-inventory-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.4rem;
+  border: 1px solid var(--color-border-light-2);
+  border-radius: 5px;
+}
+.tc-container-row { width: 100%; text-align: left; }
+.tc-container-row span, .tc-item-name, .tc-catalogue-meta { flex: 1; min-width: 0; }
+.tc-container-row.is-selected { outline: 2px solid var(--color-border-highlight); }
+.tc-container-row small, .tc-catalogue-meta small { display: block; opacity: 0.7; font-size: 0.75rem; }
+.tc-header { display: flex; justify-content: space-between; align-items: center; }
+.tc-editor { display: grid; gap: 0.55rem; }
+.tc-editor label { display: grid; gap: 0.2rem; }
+.tc-editor input:not([type=checkbox]), .tc-editor textarea,
+.tc-catalogue > input, .tc-catalogue > select { width: 100%; }
+.tc-inline { display: flex !important; align-items: center; }
+.tc-inventory { margin-top: 1rem; }
+.tc-inventory-row img, .tc-catalogue-row img { width: 32px; height: 32px; object-fit: contain; }
+.tc-catalogue-meta { overflow: hidden; }
+.tc-catalogue-meta strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-empty, .tc-empty-state { opacity: 0.65; text-align: center; padding: 1rem; }
+.tc-empty-state { display: grid; place-content: center; height: 100%; gap: 0.5rem; }
+.tc-primary { justify-self: start; }
+@media (max-width: 900px) {
+  .tc-workspace { grid-template-columns: 170px minmax(300px, 1fr); }
+  .tc-catalogue { grid-column: 1 / -1; max-height: 260px; }
+}

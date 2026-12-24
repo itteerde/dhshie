@@ -1,0 +1,32 @@
+{
+  "id": "dhshie",
+  "title": "Daggerheart Shop IE",
+  "description": "GM shop and container editor, player shop browsing, negotiation and GM-approved trading.",
+  "version": "0.0.1",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Trade & Containers contributors"
+    }
+  ],
+  "esmodules": [
+    "src/main.js"
+  ],
+  "styles": [
+    "styles/module.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "flags": {},
+  "url": "",
+  "manifest": "",
+  "download": ""
+}

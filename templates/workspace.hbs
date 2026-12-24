@@ -1,0 +1,90 @@
+<div class="tc-workspace">
+  <aside class="tc-sidebar">
+    <div class="tc-toolbar">
+      <button type="button" data-action="createShop"><i class="fas fa-store"></i> New shop</button>
+      <button type="button" data-action="createChest"><i class="fas fa-box"></i> New container</button>
+    </div>
+    <div class="tc-container-list">
+      {{#each containers as |container|}}
+        <button type="button" class="tc-container-row {{#if (eq container.id ../selected.id)}}is-selected{{/if}}"
+          data-action="selectContainer" data-container-id="{{container.id}}">
+          <i class="fas {{#if (eq container.type 'shop')}}fa-store{{else}}fa-box{{/if}}"></i>
+          <span>{{container.name}}</span>
+          <small>{{container.type}}</small>
+        </button>
+      {{else}}
+        <p class="tc-empty">No shops or containers yet.</p>
+      {{/each}}
+    </div>
+  </aside>
+
+  <main class="tc-main">
+    {{#if selected}}
+      <header class="tc-header">
+        <h2>{{selected.name}}</h2>
+        <div class="tc-actions">
+          <button type="button" data-action="cloneContainer" title="Clone"><i class="fas fa-copy"></i></button>
+          <button type="button" data-action="deleteContainer" title="Delete"><i class="fas fa-trash"></i></button>
+        </div>
+      </header>
+
+      <form data-container-form class="tc-editor">
+        <label>Name <input name="name" value="{{selected.name}}" required></label>
+        <label>Description <textarea name="description" rows="2">{{selected.description}}</textarea></label>
+        {{#if (eq selected.type "shop")}}
+          <fieldset>
+            <legend>Pricing configuration</legend>
+            <label class="tc-inline"><input type="checkbox" name="pricingEnabled" {{#if selected.pricing.enabled}}checked{{/if}}> Enable pricing</label>
+            <label>Shop multiplier <input name="shopMultiplier" type="number" min="0" step="0.05" value="{{selected.pricing.shopMultiplier}}"></label>
+          </fieldset>
+        {{/if}}
+        <button type="button" data-action="saveContainer" class="tc-primary">Save details</button>
+      </form>
+
+      <section class="tc-inventory">
+        <h3>Inventory ({{selected.items.length}} entries)</h3>
+        {{#each selected.items as |entry|}}
+          <div class="tc-inventory-row">
+            <img src="{{entry.img}}" alt="">
+            <span class="tc-item-name">{{entry.name}}</span>
+            <span>× {{entry.quantity}}</span>
+            <button type="button" data-action="removeInventoryEntry" data-entry-id="{{entry.id}}" title="Remove"><i class="fas fa-times"></i></button>
+          </div>
+        {{else}}
+          <p class="tc-empty">Add items from the catalogue.</p>
+        {{/each}}
+      </section>
+    {{else}}
+      <div class="tc-empty-state">
+        <i class="fas fa-store fa-3x"></i>
+        <h2>Create your first shop or container</h2>
+      </div>
+    {{/if}}
+  </main>
+
+  <aside class="tc-catalogue">
+    <h3>World & compendium catalogue</h3>
+    <input name="catalogueSearch" type="search" placeholder="Search items…" value="{{../search}}">
+    <select name="typeFilter">
+      <option value="">All item types</option>
+      {{#each itemTypes as |itemType|}}
+        <option value="{{itemType}}" {{#if (eq itemType ../typeFilter)}}selected{{/if}}>{{itemType}}</option>
+      {{/each}}
+    </select>
+    <div class="tc-catalogue-results">
+      {{#each catalogue as |item|}}
+        <div class="tc-catalogue-row">
+          <img src="{{item.img}}" alt="">
+          <div class="tc-catalogue-meta">
+            <strong>{{item.name}}</strong>
+            <small>{{item.type}} · {{item.sourceLabel}}</small>
+          </div>
+          <button type="button" data-action="addInventoryEntry" data-item-uuid="{{item.uuid}}" title="Add to selected shop"
+            {{#unless ../hasSelection}}disabled{{/unless}}><i class="fas fa-plus"></i></button>
+        </div>
+      {{else}}
+        <p class="tc-empty">No matching items.</p>
+      {{/each}}
+    </div>
+  </aside>
+</div>

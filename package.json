@@ -1,0 +1,19 @@
+{
+  "name": "dhshie",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Shops, containers and player-facing trading for Foundry VTT v14 and Daggerheart.",
+  "type": "module",
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "node scripts/build.mjs",
+    "release": "node scripts/release.mjs",
+    "dev": "node scripts/dev.mjs",
+    "lint": "eslint .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "eslint": "^9.17.0"
+  }
+}
