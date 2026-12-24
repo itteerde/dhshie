@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const out = path.join(root, "dist", "foundry-trade-containers");
+const out = path.join(root, "dist", "dhshie");
 
 await fs.rm(path.join(root, "dist"), { recursive: true, force: true });
 await fs.mkdir(out, { recursive: true });
