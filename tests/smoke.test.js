@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 
 test("module manifest targets Foundry v14", async () => {
   const manifest = JSON.parse(await fs.readFile(new URL("../module.json", import.meta.url), "utf8"));
-  assert.equal(manifest.id, "foundry-trade-containers");
+  assert.equal(manifest.id, "dhshie");
   assert.equal(manifest.compatibility.minimum, "14");
   assert.ok(manifest.esmodules.includes("src/main.js"));
 });
